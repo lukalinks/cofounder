@@ -67,25 +67,27 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
   }
 
   return (
-    <div className="w-full max-w-md">
+    <div className="w-full max-w-md animate-scale-in">
       <div className="mb-8 text-center">
-        <Link href="/" className="inline-flex items-center gap-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-600 text-white">
+        <Link href="/" className="inline-flex items-center gap-2.5">
+          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-brand-gradient text-lg text-white shadow-glow">
             ⚡
           </span>
-          <span className="text-xl font-bold tracking-tight">Cofoundr</span>
+          <span className="font-display text-xl font-extrabold tracking-tight">
+            Cofoundr
+          </span>
         </Link>
-        <h1 className="mt-6 text-2xl font-bold">
+        <h1 className="mt-7 font-display text-3xl font-bold tracking-tight">
           {isSignup ? "Create your account" : "Welcome back"}
         </h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-2 text-sm text-slate-500">
           {isSignup
             ? "Start finding your cofounder today."
             : "Log in to keep matching."}
         </p>
       </div>
 
-      <form onSubmit={onSubmit} className="card space-y-4 p-6">
+      <form onSubmit={onSubmit} className="card space-y-4 p-6 sm:p-7">
         {isSignup && (
           <div>
             <label className="label" htmlFor="fullName">

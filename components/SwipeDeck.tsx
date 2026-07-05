@@ -81,14 +81,18 @@ export function SwipeDeck({
 
   if (!current) {
     return (
-      <div className="card mx-auto max-w-md p-10 text-center">
-        <div className="mb-3 text-4xl">🎉</div>
-        <h2 className="text-lg font-semibold">You&apos;re all caught up</h2>
-        <p className="mt-1 text-sm text-slate-500">
+      <div className="card mx-auto max-w-md animate-scale-in p-10 text-center shadow-card">
+        <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-gradient-soft text-4xl">
+          🎉
+        </div>
+        <h2 className="font-display text-xl font-bold">
+          You&apos;re all caught up
+        </h2>
+        <p className="mt-1.5 text-sm text-slate-500">
           No more founders to review right now. Check back soon — new people
           join all the time.
         </p>
-        <div className="mt-5 flex justify-center gap-3">
+        <div className="mt-6 flex justify-center gap-3">
           <button onClick={fetchMore} className="btn-secondary">
             Refresh
           </button>
@@ -103,22 +107,22 @@ export function SwipeDeck({
   return (
     <div className="mx-auto max-w-md">
       <div
-        className={`transition duration-200 ${
+        className={`transition-all duration-200 ${
           leaving === "like"
-            ? "translate-x-24 rotate-6 opacity-0"
+            ? "translate-x-28 rotate-6 opacity-0"
             : leaving === "pass"
-            ? "-translate-x-24 -rotate-6 opacity-0"
-            : "opacity-100"
+            ? "-translate-x-28 -rotate-6 opacity-0"
+            : "animate-scale-in opacity-100"
         }`}
       >
         <ProfileCard profile={current} />
       </div>
 
-      <div className="mt-6 flex items-center justify-center gap-6">
+      <div className="mt-7 flex items-center justify-center gap-6">
         <button
           onClick={() => swipe("pass")}
           disabled={busy}
-          className="flex h-16 w-16 items-center justify-center rounded-full border border-slate-200 bg-white text-2xl shadow-sm transition hover:scale-105 hover:border-rose-300 hover:text-rose-500 disabled:opacity-50"
+          className="flex h-16 w-16 items-center justify-center rounded-full border border-slate-200 bg-white/80 text-2xl text-slate-400 shadow-soft backdrop-blur transition-all duration-200 hover:scale-110 hover:border-rose-300 hover:text-rose-500 active:scale-95 disabled:opacity-50"
           aria-label="Pass"
         >
           ✕
@@ -126,13 +130,13 @@ export function SwipeDeck({
         <button
           onClick={() => swipe("like")}
           disabled={busy}
-          className="flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-fuchsia-500 text-3xl text-white shadow-lg transition hover:scale-105 disabled:opacity-50"
+          className="flex h-20 w-20 items-center justify-center rounded-full bg-brand-gradient text-3xl text-white shadow-glow transition-all duration-200 hover:scale-110 hover:shadow-glow-lg active:scale-95 disabled:opacity-50"
           aria-label="Like"
         >
           ★
         </button>
       </div>
-      <p className="mt-4 text-center text-xs text-slate-400">
+      <p className="mt-5 text-center text-xs font-medium text-slate-400">
         {remaining} founder{remaining === 1 ? "" : "s"} in your deck
       </p>
 
@@ -156,29 +160,34 @@ function MatchModal({
   onClose: () => void;
 }) {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4">
-      <div className="card w-full max-w-sm animate-pop p-8 text-center">
-        <p className="text-sm font-semibold uppercase tracking-widest text-brand-500">
-          It&apos;s a match!
-        </p>
-        <h2 className="mt-1 text-2xl font-bold">
-          You and {displayName(other)} liked each other
-        </h2>
-        <div className="my-6 flex justify-center">
-          <Avatar
-            name={other.full_name}
-            url={other.avatar_url}
-            seed={other.id}
-            size={96}
-          />
-        </div>
-        <div className="flex flex-col gap-2">
-          <Link href="/matches" className="btn-primary w-full">
-            Send a message
-          </Link>
-          <button onClick={onClose} className="btn-ghost w-full">
-            Keep swiping
-          </button>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm">
+      <div className="relative w-full max-w-sm animate-pop overflow-hidden rounded-2xl border border-white/60 bg-white p-8 text-center shadow-glow-lg">
+        <div className="pointer-events-none absolute -left-16 -top-16 h-40 w-40 rounded-full bg-brand-400/30 blur-2xl" />
+        <div className="pointer-events-none absolute -bottom-16 -right-16 h-40 w-40 rounded-full bg-fuchsia-400/30 blur-2xl" />
+        <div className="relative">
+          <p className="gradient-text font-display text-sm font-extrabold uppercase tracking-[0.2em]">
+            It&apos;s a match!
+          </p>
+          <h2 className="mt-2 font-display text-2xl font-bold tracking-tight">
+            You and {displayName(other)} liked each other
+          </h2>
+          <div className="my-7 flex justify-center">
+            <Avatar
+              name={other.full_name}
+              url={other.avatar_url}
+              seed={other.id}
+              size={104}
+              className="ring-4 ring-brand-100"
+            />
+          </div>
+          <div className="flex flex-col gap-2">
+            <Link href="/matches" className="btn-primary w-full">
+              Send a message
+            </Link>
+            <button onClick={onClose} className="btn-ghost w-full">
+              Keep swiping
+            </button>
+          </div>
         </div>
       </div>
     </div>

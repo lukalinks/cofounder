@@ -26,14 +26,16 @@ export default async function OnboardingPage() {
   if (profile.is_onboarded) redirect("/discover");
 
   return (
-    <main className="min-h-screen bg-slate-50">
-      <header className="border-b border-slate-200 bg-white">
+    <main className="min-h-screen">
+      <header className="border-b border-slate-200/70 bg-white/70 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-3xl items-center justify-between px-4">
-          <div className="flex items-center gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-white">
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-gradient text-white shadow-glow">
               ⚡
             </span>
-            <span className="text-lg font-bold tracking-tight">Cofoundr</span>
+            <span className="font-display text-lg font-extrabold tracking-tight">
+              Cofoundr
+            </span>
           </div>
           <SignOutButton />
         </div>
@@ -41,7 +43,9 @@ export default async function OnboardingPage() {
 
       <div className="mx-auto max-w-3xl px-4 py-10">
         <div className="mb-8">
-          <h1 className="text-2xl font-bold">Set up your founder profile</h1>
+          <h1 className="font-display text-3xl font-bold tracking-tight">
+            Set up your founder profile
+          </h1>
           <p className="mt-1 text-slate-500">
             This is what other founders will see. You can edit it any time from{" "}
             <Link href="/profile" className="text-brand-600">

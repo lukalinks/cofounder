@@ -4,18 +4,20 @@ import { displayName } from "@/lib/utils";
 
 export function ProfileCard({ profile }: { profile: Profile }) {
   return (
-    <div className="card overflow-hidden">
-      <div className="bg-gradient-to-br from-brand-500 to-fuchsia-500 px-6 pb-6 pt-8 text-white">
-        <div className="flex items-center gap-4">
+    <div className="card overflow-hidden shadow-card">
+      <div className="relative overflow-hidden bg-brand-gradient px-6 pb-7 pt-9 text-white">
+        <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/15 blur-2xl" />
+        <div className="pointer-events-none absolute -bottom-12 left-10 h-32 w-32 rounded-full bg-black/10 blur-2xl" />
+        <div className="relative flex items-center gap-4">
           <Avatar
             name={profile.full_name}
             url={profile.avatar_url}
             seed={profile.id}
-            size={72}
-            className="ring-4 ring-white/30"
+            size={76}
+            className="ring-4 ring-white/40"
           />
           <div className="min-w-0">
-            <h2 className="truncate text-xl font-bold">
+            <h2 className="truncate font-display text-2xl font-bold tracking-tight">
               {displayName(profile)}
             </h2>
             {profile.headline && (
@@ -23,11 +25,11 @@ export function ProfileCard({ profile }: { profile: Profile }) {
                 {profile.headline}
               </p>
             )}
-            <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-white/80">
-              {profile.role && <span>🧑‍💻 {profile.role}</span>}
-              {profile.location && <span>📍 {profile.location}</span>}
-              {profile.commitment && <span>⏱️ {profile.commitment}</span>}
-              {profile.stage && <span>🚀 {profile.stage}</span>}
+            <div className="mt-2 flex flex-wrap gap-1.5 text-xs">
+              {profile.role && <MetaPill>🧑‍💻 {profile.role}</MetaPill>}
+              {profile.location && <MetaPill>📍 {profile.location}</MetaPill>}
+              {profile.commitment && <MetaPill>⏱️ {profile.commitment}</MetaPill>}
+              {profile.stage && <MetaPill>🚀 {profile.stage}</MetaPill>}
             </div>
           </div>
         </div>
@@ -76,6 +78,14 @@ export function ProfileCard({ profile }: { profile: Profile }) {
         )}
       </div>
     </div>
+  );
+}
+
+function MetaPill({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="inline-flex items-center gap-1 rounded-full bg-white/20 px-2.5 py-0.5 font-medium text-white/95 backdrop-blur-sm">
+      {children}
+    </span>
   );
 }
 

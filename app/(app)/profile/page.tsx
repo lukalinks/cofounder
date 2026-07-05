@@ -20,8 +20,10 @@ export default async function ProfilePage() {
   return (
     <div>
       <div className="mb-8">
-        <h1 className="text-2xl font-bold">Your profile</h1>
-        <p className="mt-1 text-slate-500">
+        <h1 className="font-display text-3xl font-bold tracking-tight">
+          Your profile
+        </h1>
+        <p className="mt-1.5 text-slate-500">
           Keep it fresh — this is what potential cofounders see.
         </p>
       </div>
