@@ -1,0 +1,57 @@
+import { redirect } from "next/navigation";
+import Link from "next/link";
+import { createClient } from "@/lib/supabase/server";
+import { ProfileForm } from "@/components/ProfileForm";
+import { SignOutButton } from "@/components/SignOutButton";
+
+export default async function OnboardingPage() {
+  const supabase = createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) redirect("/login");
+
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("*")
+    .eq("id", user.id)
+    .single();
+
+  if (!profile) {
+    // Profile row is created by a trigger; if missing, something is off.
+    redirect("/login");
+  }
+
+  // Already onboarded users can edit from /profile instead.
+  if (profile.is_onboarded) redirect("/discover");
+
+  return (
+    <main className="min-h-screen bg-slate-50">
+      <header className="border-b border-slate-200 bg-white">
+        <div className="mx-auto flex h-16 max-w-3xl items-center justify-between px-4">
+          <div className="flex items-center gap-2">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-white">
+              ⚡
+            </span>
+            <span className="text-lg font-bold tracking-tight">Cofoundr</span>
+          </div>
+          <SignOutButton />
+        </div>
+      </header>
+
+      <div className="mx-auto max-w-3xl px-4 py-10">
+        <div className="mb-8">
+          <h1 className="text-2xl font-bold">Set up your founder profile</h1>
+          <p className="mt-1 text-slate-500">
+            This is what other founders will see. You can edit it any time from{" "}
+            <Link href="/profile" className="text-brand-600">
+              your profile
+            </Link>
+            .
+          </p>
+        </div>
+        <ProfileForm profile={profile} mode="onboarding" />
+      </div>
+    </main>
+  );
+}
