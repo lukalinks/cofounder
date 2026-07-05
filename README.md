@@ -133,6 +133,30 @@ Row Level Security ensures:
 - users can only see matches they belong to
 - users can only read/send messages within their own matches
 
+## Testing
+
+The core matching logic (signup → profile trigger, discovery feed, mutual-match
+trigger, and all Row Level Security policies) is covered by SQL tests in
+`supabase/tests/`.
+
+They run against any Postgres — the `prelude.sql` script stands up a minimal
+Supabase-like environment (an `auth` schema, `auth.uid()`, the `authenticated`
+role, and the `supabase_realtime` publication) so the real migrations apply
+unchanged:
+
+```bash
+# with a local postgres running as the `postgres` superuser
+createdb cofoundr_test
+psql -d cofoundr_test -f supabase/tests/prelude.sql
+psql -d cofoundr_test -f supabase/migrations/0001_init.sql -f supabase/migrations/0002_candidates.sql
+psql -d cofoundr_test -f supabase/tests/run_tests.sql
+```
+
+The suite verifies: profiles are auto-created on signup, the discovery feed
+excludes already-swiped users, a match is created only on a mutual like (never
+on a pass) and stored as an ordered pair, and that RLS prevents users from
+seeing others' matches/messages or acting on another user's behalf.
+
 ## Deploying
 
 Deploy to any Node host (e.g. **Vercel**). Set `NEXT_PUBLIC_SUPABASE_URL` and
