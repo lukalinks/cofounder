@@ -22,7 +22,7 @@ export default async function AppLayout({
   if (!profile || !profile.is_onboarded) redirect("/onboarding");
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen">
       <NavBar />
       <main className="mx-auto max-w-4xl px-4 py-8">{children}</main>
     </div>

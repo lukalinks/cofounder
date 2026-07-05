@@ -24,10 +24,14 @@ export default async function MatchesPage() {
   if (rows.length === 0) {
     return (
       <div>
-        <h1 className="mb-6 text-2xl font-bold">Your matches</h1>
-        <div className="card p-10 text-center">
-          <div className="mb-3 text-4xl">🤝</div>
-          <h2 className="text-lg font-semibold">No matches yet</h2>
+        <h1 className="mb-6 font-display text-3xl font-bold tracking-tight">
+          Your matches
+        </h1>
+        <div className="card p-10 text-center shadow-card">
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-gradient-soft text-4xl">
+            🤝
+          </div>
+          <h2 className="font-display text-xl font-bold">No matches yet</h2>
           <p className="mt-1 text-sm text-slate-500">
             Keep swiping — when someone you liked likes you back, they&apos;ll
             show up here.
@@ -64,8 +68,10 @@ export default async function MatchesPage() {
 
   return (
     <div>
-      <h1 className="mb-6 text-2xl font-bold">Your matches</h1>
-      <div className="card divide-y divide-slate-100">
+      <h1 className="mb-6 font-display text-3xl font-bold tracking-tight">
+        Your matches
+      </h1>
+      <div className="card divide-y divide-slate-100 overflow-hidden">
         {rows.map((m) => {
           const otherId = m.user_a === user.id ? m.user_b : m.user_a;
           const other = profileById.get(otherId);
@@ -75,7 +81,7 @@ export default async function MatchesPage() {
             <Link
               key={m.id}
               href={`/matches/${m.id}`}
-              className="flex items-center gap-4 p-4 transition hover:bg-slate-50"
+              className="flex items-center gap-4 p-4 transition hover:bg-brand-50/50"
             >
               <Avatar
                 name={other.full_name}

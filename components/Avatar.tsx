@@ -32,7 +32,7 @@ export function Avatar({
       style={dimension}
       className={`flex items-center justify-center rounded-full bg-gradient-to-br ${avatarGradient(
         seed
-      )} font-semibold text-white ${className}`}
+      )} font-semibold text-white shadow-soft ${className}`}
     >
       <span style={{ fontSize: size * 0.38 }}>{initials(name)}</span>
     </div>

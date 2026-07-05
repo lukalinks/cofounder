@@ -18,9 +18,11 @@ export default async function DiscoverPage() {
 
   return (
     <div>
-      <div className="mb-6 text-center">
-        <h1 className="text-2xl font-bold">Discover cofounders</h1>
-        <p className="mt-1 text-slate-500">
+      <div className="mb-7 text-center">
+        <h1 className="font-display text-3xl font-bold tracking-tight">
+          Discover cofounders
+        </h1>
+        <p className="mt-1.5 text-slate-500">
           Star the founders you&apos;d love to build with.
         </p>
       </div>
